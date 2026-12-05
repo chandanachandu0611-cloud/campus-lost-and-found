@@ -1,150 +1,57 @@
 # Campus Lost & Found Portal
 
-<<<<<<< HEAD
-A full-stack MERN (MongoDB, Express, React, Node.js) web application for reporting, searching, filtering, updating, and resolving lost and found items across a college or university campus.
+A full-stack MERN (`MongoDB`, `Express.js`, `React`, `Node.js`) web application for reporting, searching, filtering, updating, and claiming lost or found items across a college or university campus.
+
+## Live Deployment
+
+- **Frontend (Vercel):** [https://campus-lost-and-found-portal-gray.vercel.app](https://campus-lost-and-found-portal-gray.vercel.app)
+- **Backend API (Render):** [https://campus-lost-and-found-9fyt.onrender.com](https://campus-lost-and-found-9fyt.onrender.com)
+- **API Health Check:** [https://campus-lost-and-found-9fyt.onrender.com/api/items](https://campus-lost-and-found-9fyt.onrender.com/api/items)
 
 ## Features
 
-- **Live Summary Dashboard**: Displays total, lost, found, and claimed item counts across the campus portal.
-- **Create & Edit Reports**: Submit new Lost or Found item reports or edit existing entries with client-side validation and inline feedback alerts.
-- **Search & Multi-Filter Discovery**: Filter listings by keyword (`search` across title, description, location, and category), `type` (`Lost` / `Found`), `category`, and `status` (`Open` / `Claimed`).
-- **One-Click Status Management**: Toggle items between `Open` and `Claimed` (**Mark Claimed** / **Reopen**) or delete resolved listings.
-- **Responsive UI**: Clean layout optimized for desktop, tablet, and mobile viewports.
+- **Report Lost or Found Items:** Submit entries with item title, report type (`Lost` or `Found`), category (`Electronics`, `ID & Cards`, `Books & Notes`, `Accessories`, `Other`), campus location, contact details, description, and optional photo.
+- **Photo Upload & Live Camera Capture:** Attach an image from device storage or capture a photo directly using the browser camera (`getUserMedia` / file input) with automatic client-side compression.
+- **Real-Time Summary Dashboard:** View live counts for Total Reports, Lost Items, Found Items, and Claimed Items.
+- **Search & Multi-Filter Controls:** Search across title, description, and campus location while filtering by report type (`Lost` / `Found`), category, and status (`Open` / `Claimed`).
+- **Full CRUD & Status Management:** Edit item details, toggle status between `Open` and `Claimed`, or delete resolved entries with persistent MongoDB Atlas storage.
 
 ## Tech Stack
 
-- **Frontend**: React, Vite, Axios, Modern CSS
-- **Backend**: Node.js, Express.js, Mongoose
-- **Database**: MongoDB / MongoDB Atlas
-=======
-A full-stack MERN (MongoDB, Express.js, React, Node.js) web application for reporting, searching, filtering, updating, and claiming lost or found items across campus, complete with optional photo upload and live camera capture.
+- **Frontend:** React (Vite), JavaScript (ES6+), CSS3
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB Atlas, Mongoose ODM
+- **Hosting & Deployment:** Vercel (Frontend), Render (Backend API)
 
-## Features
+## Screenshots
 
-- **Report Lost or Found Items:** Create entries with item title, report type (`Lost` or `Found`), category (`Electronics`, `ID & Cards`, `Books & Notes`, `Accessories`, `Other`), campus location, contact details, description, and an optional photo.
-- **Photo Upload & Camera Capture:** Upload an image from your device or capture a photo live with your camera, automatically resized on the client via HTML5 `<canvas>` for fast storage and loading.
-- **Search & Multi-Filter Feed:** Search items by title, description, or location, and filter by report type, category, or status (`Open` / `Claimed`).
-- **Status & Record Management:** Edit existing reports, toggle items between `Open` and `Claimed`, and delete entries with real-time summary counters (`Total Reports`, `Lost Items`, `Found Items`, `Claimed`).
+### Dashboard & Summary Overview
+![Campus Lost & Found Dashboard](screenshots/dashboard.png)
 
-## Tech Stack
-
-- **Frontend:** React (Vite), Axios, JavaScript, CSS
-- **Backend:** Node.js, Express.js, Mongoose, dotenv, cors
-- **Database:** MongoDB Atlas
->>>>>>> 79ecac9b69524421f0cf3228ca542ff5b0acb0aa
+### Report Form & Item Card
+![Report Form and Item Card](screenshots/item-form-and-card.png)
 
 ## Project Structure
 
 ```text
 campus-lost-and-found/
-<<<<<<< HEAD
-├── client/                  # Vite + React frontend
+├── client/                 # React + Vite frontend
 │   ├── src/
-│   │   ├── api/             # Axios API client
-│   │   ├── components/      # Reusable UI components
+│   │   ├── api/            # Axios / Fetch API service layer
+│   │   ├── components/     # SummaryCards, ItemForm, FilterBar, ItemList, ItemCard
+│   │   ├── constants/      # Item categories and filter options
+│   │   ├── utils/          # Client-side image compression helpers
 │   │   ├── App.jsx
-│   │   ├── index.css
 │   │   └── main.jsx
 │   ├── .env.example
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
-├── server/                  # Express + Mongoose backend
-│   ├── middleware/
-│   │   └── errorHandler.js
-│   ├── models/
-│   │   └── Item.js
-│   ├── routes/
-│   │   └── items.js
-│   ├── .env.example
-│   ├── package.json
-│   └── server.js
+│   └── package.json
+├── server/                 # Node.js + Express REST API
+│   ├── middleware/         # Error handling middleware
+│   ├── models/             # Mongoose Item schema
+│   ├── routes/             # /api/items CRUD routes
+│   ├── server.js
+│   └── package.json
+├── screenshots/            # Application UI screenshots
 ├── .gitignore
 └── README.md
 ```
-
-## Setup Instructions
-
-### Prerequisites
-
-- Node.js (v18+ recommended)
-- npm
-- A MongoDB Atlas cluster or local MongoDB instance
-
-### 1. Backend Setup (`server/`)
-
-```bash
-cd server
-npm install
-cp .env.example .env
-```
-
-Update `server/.env` with your MongoDB connection string:
-
-```env
-PORT=5000
-MONGODB_URI=your_mongodb_atlas_connection_string
-```
-
-Start the backend server:
-
-```bash
-# Development mode (with nodemon)
-npm run dev
-
-# Production mode
-npm start
-```
-
-The API server will run at `http://localhost:5000`.
-
-### 2. Frontend Setup (`client/`)
-
-```bash
-cd client
-npm install
-cp .env.example .env
-```
-
-Verify `client/.env` points to your backend API:
-
-```env
-VITE_API_URL=http://localhost:5000/api
-```
-
-Start the Vite development server:
-
-```bash
-npm run dev
-```
-
-The frontend will be available at `http://localhost:5173`.
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| `GET` | `/` | API health check |
-| `GET` | `/api/items` | List items (`?search=`, `?type=`, `?category=`, `?status=`, sorted newest first) |
-| `GET` | `/api/items/stats` | Retrieve summary counts (`total`, `lost`, `found`, `claimed`) |
-| `GET` | `/api/items/:id` | Get a single item by ID (`400` invalid ID, `404` not found) |
-| `POST` | `/api/items` | Create a new lost or found item (`201 Created`) |
-| `PUT` | `/api/items/:id` | Update item fields or status (`200 OK`) |
-| `DELETE` | `/api/items/:id` | Delete an item (`200 OK` or `404`) |
-
-## Deployment
-
-- **Frontend URL**: _[Add deployed frontend URL here]_
-- **Backend API URL**: _[Add deployed backend URL here]_
-
-## Screenshots
-
-- _[Add Portal Dashboard Screenshot here]_
-- _[Add Create / Edit Item Form Screenshot here]_
-=======
-├── client/          # Vite + React frontend
-├── server/          # Node.js + Express + Mongoose REST API
-├── screenshots/     # Project UI screenshots
-├── .gitignore
-└── README.md
->>>>>>> 79ecac9b69524421f0cf3228ca542ff5b0acb0aa
